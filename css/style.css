@@ -103,23 +103,15 @@ a, button, .link { cursor: var(--cursor); }
     inset: 0;
     background: rgba(255, 236, 214, 0.028);
     animation: flicker 0.18s steps(2, jump-none) infinite;
+    /* keep the opacity animation on a stable compositor track: the html-guard
+       churns element attributes every 2s, and a style recalc can otherwise
+       demote this layer and push the flicker back onto the main thread */
+    will-change: opacity;
 }
 
 @keyframes flicker {
     0%, 100% { opacity: 0.5; }
     50% { opacity: 0.9; }
-}
-
-/* corner darkening of the glass */
-.crt__vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        ellipse at center,
-        transparent 52%,
-        rgba(26, 11, 3, 0.38) 76%,
-        rgba(7, 3, 1, 0.82) 100%
-    );
 }
 
 /* ---------- CRT bezel: dark glossy plastic frame, warm corners ---------- */
@@ -142,6 +134,16 @@ a, button, .link { cursor: var(--cursor); }
     border-radius: var(--bezel-radius, 22px);
     pointer-events: none;
     z-index: 905;
+    /* vignette folded in from the old separate .crt__vignette layer: one fewer
+       full-viewport layer is blended every frame under the animated glass.
+       Sized to the viewport (100vw/100vh) so the radial keeps the same geometry
+       the old full-bleed .crt__vignette had. */
+    background: radial-gradient(
+        ellipse at center,
+        transparent 52%,
+        rgba(26, 11, 3, 0.38) 76%,
+        rgba(7, 3, 1, 0.82) 100%
+    ) center / 100vw 100vh no-repeat;
     box-shadow:
         0 0 1.8rem rgba(255, 123, 28, 0.22),
         inset 0 0 2.4rem rgba(255, 123, 28, 0.10);
@@ -178,6 +180,10 @@ a, button, .link { cursor: var(--cursor); }
         display: block;
         overflow: visible;
         transition: transform 0.08s ease-out;
+        /* promote the arrow so the hover/click scale transition runs on the
+           compositor instead of repainting the cursor layer on the main thread
+           while the pointer is moving */
+        will-change: transform;
     }
 
     .screen-cursor.hover svg { transform: scale(1.12); }
