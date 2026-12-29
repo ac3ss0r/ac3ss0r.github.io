@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acessor — AI // usage</title>
+    <meta name="description" content="Acessor — публичное раскрытие использования AI: локальные open-weight модели, файнтюн, и позиция по текущему AI-дискурсу." />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="assets/html-guard.min.js"></script>
+    <script>
+        HtmlGuard.protections.antiDevTools();
+        HtmlGuard.protections.blockContextMenu();
+        HtmlGuard.protections.blockConsoleOutput();
+        HtmlGuard.protections.blockSelection();
+        HtmlGuard.protections.blockDrag();
+    </script>
+</head>
+<body class="booting">
+    <!-- CRT screen layers -->
+    <div class="crt" aria-hidden="true">
+        <div class="crt__glow"></div>
+        <div class="crt__scanlines"></div>
+        <div class="crt__sweep"></div>
+        <div class="crt__flicker"></div>
+        <div class="crt__vignette"></div>
+    </div>
+    <div class="bezel-glow" aria-hidden="true"></div>
+    <svg class="bezel" aria-hidden="true">
+        <defs>
+            <linearGradient id="bzBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4b3b2d"/>
+                <stop offset="0.4" stop-color="#2a211a"/>
+                <stop offset="0.75" stop-color="#16100c"/>
+                <stop offset="1" stop-color="#33281f"/>
+            </linearGradient>
+            <linearGradient id="bzSheen" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stop-color="#ffe4be" stop-opacity="0.3"/>
+                <stop offset="0.16" stop-color="#ffb054" stop-opacity="0.1"/>
+                <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000000" stop-opacity="0.3"/>
+            </linearGradient>
+        </defs>
+        <path id="bzFrame" fill="url(#bzBody)" fill-rule="evenodd" d=""/>
+        <path id="bzSheen" fill="url(#bzSheen)" d=""/>
+        <path id="bzRim" fill="none" stroke="#ff9e3c" stroke-opacity="0.35" stroke-width="1.5" d=""/>
+    </svg>
+
+    <!-- Boot sequence -->
+    <div class="boot" id="boot" aria-hidden="true">
+        <div class="boot__inner">
+            <pre class="boot__text" id="bootText"></pre><span class="boot__caret"></span>
+        </div>
+    </div>
+    <noscript><style>.boot { display: none; } .screen { opacity: 1; }</style></noscript>
+
+    <!-- cursor rendered on the glass, under the CRT layers -->
+    <div class="screen-cursor" id="screenCursor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 1L3 18L7.4 14.4L9.9 20.2L12.4 19.1L9.9 13.3L15.6 13.3Z" fill="#000" stroke="#ff7b1c" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <main class="screen" id="screen">
+        <header class="topbar">
+            <span class="topbar__id">root@acessor:~$</span>
+            <span class="topbar__status" data-i18n="status">STATUS: ONLINE<span class="blink">_</span></span>
+            <nav class="langs" id="langs" aria-label="language">
+                <button type="button" data-lang="RU">RU</button><span class="langs__sep">/</span><button type="button" data-lang="EN">EN</button>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero__avatar">
+                <div class="frame">
+                    <img src="assets/profile.jpg" alt="Acessor" width="256" height="256" decoding="async" />
+                </div>
+                <p class="hero__tag">// root@acessor — ai.usage</p>
+            </div>
+            <div class="hero__text">
+                <p class="prompt" id="identify">$ ./ai --usage --disclose</p>
+                <h1 class="glitch" id="title" data-text="AI // МОЙ WORKFLOW">AI // МОЙ WORKFLOW</h1>
+                <p class="bio" id="bio">Публичное раскрытие того, как я использую AI в работе, какие модели я поддерживаю — и моя позиция по текущему дискурсу вокруг AI.</p>
+            </div>
+        </section>
+
+        <section class="panel" id="disclosure">
+            <h2 class="panel__head" id="disclosure_h">РАСКРЫТИЕ // ai.config</h2>
+            <div class="panel__body">
+                <p id="disclosure_list">- Я использую AI в своём ежедневном workflow и публично это раскрываю: никаких скрытых AI-ассистентов в моих проектах и публикациях.
+- Приватно я работаю с локальными open-weight моделями и активно поддерживаю open-source экосистему: скачиваю, тестирую, дообучаю и применяю в реальных задачах всё, что распространяется свободно.
+- Облачные проприетарные сервис — точечно, когда они объективно лучше; по умолчанию — локаный инференс на своём железе.</p>
+            </div>
+        </section>
+
+        <section class="panel" id="experience">
+            <h2 class="panel__head" id="experience_h">ОПЫТ // 8 лет в разработке — и всё равно с AI</h2>
+            <div class="panel__body">
+                <p id="experience_list">8 лет профессиональной разработки: C#, C/C++, Java, реверс-инжиниринг и низкоуровневый код. Мой выбор AI — осознанный, а не признак неопытности: я использую нейросети не вместо себя, а потому что они дают конкретные преимущества — скорость итераций, больший объём решаемых задач, более чистый код и всё то, что руками слишком долго делается.
+
+В AI я с ноября 2026. Всё началось с коллеги: он рассказал, насколько уже прокачалась агентная AI. Я решил проверить её на реальных задачах — и результаты меня впечатлили. С тех пор агентный workflow стал частью моего ежедневного процесса.</p>
+            </div>
+        </section>
+
+        <section class="panel" id="position">
+            <h2 class="panel__head" id="position_h">ПОЗИЦИЯ // почему AI-хейт — это самообман</h2>
+            <div class="panel__body">
+                <p id="position_list">1. Враты, а не забота о качествах.
+Те, кто демонизирует AI, по сути хотят закрепить монополию на собственный навык и выставить баснословные ценники за свою работу. Их злость — это страх быть заменёнными. Артисты — классический пример: вместо принятия нового инструмента они воюют с ним, потому что он размывает их эксклюзивность.
+
+2. Обучение ≠ кража.
+Модель учится тем же способом, как человек: изучает референсы и книги, обобщает паттерны. Архитектура современных LLM восходит к тому, как устроены настоящие нейронные сети. Это не копирование — это машинное обучение.
+
+3. Современные LLM — это реальный инструмент.
+Включая open-weight модели, они способны вести крупными проектами, рефакторить и писать код точнее и чище, чем средний разработчик. Они повышают продуктивность, не вредят экологии (если запускаются локально) и не заперты за пейволом. Это безграничные возможности для разработчиков и обычных людей, которые хотят воплощать свои идеи в жизнь.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>// NO IDENTITIES // ONLY DATA // FREEDOM.</span>
+            <span class="footer__trace">trace=0</span>
+        </footer>
+
+        <div class="backlink">
+            <a class="link" href="index.html">
+                <span class="link__arrow">&lt;</span> <span id="back_link">вернуться на главную</span>
+            </a>
+        </div>
+    </main>
+
+    <script src="js/ai.js" defer></script>
+</body>
+</html>

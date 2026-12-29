@@ -2,319 +2,149 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8" />
-    <title>Acessor - главная</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acessor — root@acessor</title>
     <meta name="description" content="Acessor — программист, реверсер, моддер игр, создатель чит-клиентов и специалист по ИБ." />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="stylesheet" href="style.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <script src="html-guard.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="assets/html-guard.min.js"></script>
     <script>
-        HtmlGuard.protections.antiDevTools()
-        HtmlGuard.protections.blockContextMenu()
-        HtmlGuard.protections.blockConsoleOutput()
-        HtmlGuard.protections.blockSelection()
+        HtmlGuard.protections.antiDevTools();
+        HtmlGuard.protections.blockContextMenu();
+        HtmlGuard.protections.blockConsoleOutput();
+        HtmlGuard.protections.blockSelection();
         HtmlGuard.protections.blockDrag();
     </script>
 </head>
-<body>
-    <div class="retro_screen_glowing"></div>
-    <div class="retro_console_effect"></div>
-    <!-- /* This doesn't look very good*/ 
-    <div class="old_screen_overlay"></div--> 
-    <div class="retro_screen_border"></div>
+<body class="booting">
+    <!-- CRT screen layers -->
+    <div class="crt" aria-hidden="true">
+        <div class="crt__glow"></div>
+        <div class="crt__scanlines"></div>
+        <div class="crt__sweep"></div>
+        <div class="crt__flicker"></div>
+        <div class="crt__vignette"></div>
+    </div>
+    <div class="bezel-glow" aria-hidden="true"></div>
+    <svg class="bezel" aria-hidden="true">
+        <defs>
+            <linearGradient id="bzBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4b3b2d"/>
+                <stop offset="0.4" stop-color="#2a211a"/>
+                <stop offset="0.75" stop-color="#16100c"/>
+                <stop offset="1" stop-color="#33281f"/>
+            </linearGradient>
+            <linearGradient id="bzSheen" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stop-color="#ffe4be" stop-opacity="0.3"/>
+                <stop offset="0.16" stop-color="#ffb054" stop-opacity="0.1"/>
+                <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000000" stop-opacity="0.3"/>
+            </linearGradient>
+        </defs>
+        <path id="bzFrame" fill="url(#bzBody)" fill-rule="evenodd" d=""/>
+        <path id="bzSheen" fill="url(#bzSheen)" d=""/>
+        <path id="bzRim" fill="none" stroke="#ff9e3c" stroke-opacity="0.35" stroke-width="1.5" d=""/>
+    </svg>
 
-    <div class="screen_content">
-        <div class="console_corner" id="langs">
-            [<span id="RU" class="lang">RU</span> / <span id="EN" class="lang">EN</span>]
-        </div>
-        <br/>
-        <div class="console_content">
-            <h1 id="title">Я - Acessor</h1>
-            <br/>
-            <h3 id="bio">Программист C#, C/C++, Java и тд. Реверсер (обратный разработчик) и взломщик ПО. Моддер игр,
-                создатель чит-клиентов и низкоуровнего ПО. Хакер и специалист по ИБ. Дизайнер.</h3>
-            <br/>
-            <div class="border"></div>
-            <br/>
-            <div class="section_block">
-                <div class="side_block">
-                    <h3 id="about">Обо мне</h3>
-                    <br/>
-                    <h5 id="skills">
-                        - Знание языков: Русский, Английский. Базовое понимание: Французский, Белорусский<br/><br/>
-                        - Подробные знания об устройстве ЭВМ, умение работать с Windows, Linux, Android и знание их
-                        особенностей<br/><br/>
-                        - Умение работать с ЯП C#, C/C++, Java. При необходимости с JS, Python и любыми
-                        другими<br/><br/>
-                        - Более 4-х лет разработки ПО<br/><br/>
-                        - Познания в реверсе (обратной разработке), криптографии и взломе ПО<br/><br/>
-                        - Умение качественно обрабатывать фото и видео материалы, разрабатывать дизайн и монтировать
-                    </h5>
-                </div>
-                <div class="side_block">
-                    <h3 id="contacts">Контакты</h3>
-                    <a href="https://github.com/ac3ss0r">
-                        <div class="about_entry">
-                            <h3>GitHub</h3>
-                        </div>
-                    </a>
-                    <a href="https://t.me/ac3ss0r">
-                        <div class="about_entry">
-                            <h3>Telegram</h3>
-                        </div>
-                    </a>
-                    <a href="https://discord.gg/bBPs6PGWkK">
-                        <div class="about_entry">
-                            <h3>Discord</h3>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <br/>
-            <div class="border"></div>
-            <br/>
+    <!-- cursor rendered on the glass, under the CRT layers -->
+    <div class="screen-cursor" id="screenCursor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 1L3 18L7.4 14.4L9.9 20.2L12.4 19.1L9.9 13.3L15.6 13.3Z" fill="#000" stroke="#ff7b1c" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+    </div>
 
-            <div id="projects_container" class="section_block">
-                <h3 id="projects">Проекты</h3>
-            </div>
+    <!-- Boot sequence -->
+    <div class="boot" id="boot" aria-hidden="true">
+        <div class="boot__inner">
+            <pre class="boot__text" id="bootText"></pre><span class="boot__caret"></span>
         </div>
     </div>
-    <div class="custom_cursor" id="customCursor" aria-hidden="true">
-        <img src="cursor.png" alt="" draggable="false" />
-    </div>
-    <script>
-        /* Retro CRT pointer, tracked in the DOM instead of a CSS cursor: url()
-           bitmap so it scales in rem with the rest of the console. */
-        (function initCustomCursor() {
-            // A "(hover: hover) and (pointer: fine)" requirement silently never
-            // activated on some desktop browsers, so only stand down when the
-            // pointer is genuinely coarse (touch) and keep the OS cursor there.
-            if (window.matchMedia("(pointer: coarse)").matches)
-                return;
-            const cursor = document.getElementById("customCursor");
-            const art = cursor && cursor.querySelector("img");
-            if (!art)
-                return;
-            const arm = () => {
-                document.documentElement.classList.add("custom-cursor");
-                let frame = 0, x = 0, y = 0;
-                const paint = () => {
-                    frame = 0;
-                    cursor.style.transform = "translate(" + x + "px, " + y + "px)";
-                };
-                document.addEventListener("pointermove", (event) => {
-                    x = event.clientX;
-                    y = event.clientY;
-                    cursor.classList.add("visible");
-                    if (!frame)
-                        frame = requestAnimationFrame(paint);
-                }, { passive: true });
-                // Otherwise the art sticks to the screen edge after alt-tabbing out.
-                document.addEventListener("mouseleave", () => cursor.classList.remove("visible"));
-                window.addEventListener("blur", () => cursor.classList.remove("visible"));
-            };
-            if (art.complete) {
-                if (art.naturalWidth > 0)
-                    arm();
-            } else {
-                art.addEventListener("load", arm, { once: true });
-            }
-        })();
-    </script>
-    <script>
-        var api_url = "https://api.github.com/users/ac3ss0r/repos?per_page=100",
-            last_fetched_key = "LAST_UPDATE",
-            storage_key = "STORAGE",
-            cached_repos_time = 1000 * 60 * 25,
-            current_lang = getBrowserLang(),
-            beep = new Audio("beep.mp3"),
-            locale = {
-                "RU": {
-                    "title": "Привет, я - Acessor",
-                    "bio": "Программист C#, C/C++, Java и тд. Реверсер (обратный разработчик) и взломщик ПО. Моддер игр, создатель чит-клиентов и низкоуровнего ПО. Хакер и специалист по ИБ. Дизайнер.",
-                    "skills": "- Знание языков: Русский, Английский. Базовое понимание: Французский, Белорусский<br/><br/>\
-                    - Подробные знания об устройстве ЭВМ, умение работать с Windows, Linux, Android и знание их особенностей<br/><br/>\
-                    - Умение работать с ЯП C#, C/C++, Java. При необходимости с JS, Python и любыми другими<br/><br/>\
-                    - Более 4-х лет разработки ПО<br/><br/>\
-                    - Познания в реверсе (обратной разработке), криптографии и взломе ПО<br/><br/>\
-                    - Умение качественно обрабатывать фото и видео материалы, разрабатывать дизайн и монтировать",
-                    "about": "Обо мне",
-                    "more": "Больше ресурсов",
-                    "todo": "// TODO добавить статьи",
-                    "projects": "Проекты",
-                    "contacts": "Контакты",
-                    "error": "Не удалось загрузить проекты! Попробуйте перезагрузить страницу."
-                },
-                "EN": {
-                    "title": "Hello, I'm Acessor",
-                    "bio": "Software developer skilled in C#, C/C++, Java, and other programming languages. Reverse engineer and cracker, game modder and cheat creator, low-level coder. Hacker and cybersecurity specialist. Designer.",
-                    "skills": "- Known languages: Russian, English. Basic understanding: French, Belarus.<br/><br/>\
-                    - In-depth knowledge of computer architecture, ability to work with Windows, Linux, Android and familiarity with their specificities.<br/><br/>\
-                    - Proficient in programming languages such as C#, C/C++, Java. Familiar with JS, Python, and other languages<br/><br/>\
-                    - Over 4 years of software development experience.<br/><br/>\
-                    - Knowledge of reverse engineering, cryptography, and software hacking.<br/><br/>\
-                    - Skilled in photo and video editing, design.",
-                    "about": "About me",
-                    "more": "More resources",
-                    "todo": "// TODO add articles",
-                    "projects": "Projects",
-                    "contacts": "Contacts",
-                    "error": "Projects failed to load! Try reloading the page."
-                }
-            };
+    <noscript><style>.boot { display: none; } .screen { opacity: 1; }</style></noscript>
 
-        function sleep(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
+    <main class="screen" id="screen">
+        <header class="topbar">
+            <span class="topbar__id">root@acessor:~$</span>
+            <span class="topbar__status" data-i18n="status">STATUS: ONLINE<span class="blink">_</span></span>
+            <nav class="langs" id="langs" aria-label="language">
+                <button type="button" data-lang="RU">RU</button><span class="langs__sep">/</span><button type="button" data-lang="EN">EN</button>
+            </nav>
+        </header>
 
-        window.onload = function () {
-            typeText("title", getTranslationForLocale(current_lang, "title"));
-            updateLanguageInfo()
-            updateRepositories()
-        };
+        <section class="hero">
+            <div class="hero__avatar">
+                <div class="frame">
+                    <img src="assets/profile.jpg" alt="Acessor" width="256" height="256" decoding="async" />
+                    <div class="frame__scan" aria-hidden="true"></div>
+                </div>
+                <p class="hero__tag">// root@acessor — mask.so</p>
+            </div>
+            <div class="hero__text">
+                <p class="prompt" id="identify">$ ./identify --user</p>
+                <h1 class="glitch" id="title" data-text="Я — Acessor">Я — Acessor</h1>
+                <p class="bio" id="bio">Программист C#, C/C++, Java и тд. Реверсер (обратный разработчик) и взломщик ПО. Моддер игр, создатель чит-клиентов и низкоуровнего ПО. Хакер и специалист по ИБ. Дизайнер.</p>
+                <ul class="tags" aria-hidden="true">
+                    <li>REVERSE_ENG</li>
+                    <li>GAME_MODS</li>
+                    <li>CHEAT_CLIENTS</li>
+                    <li>LOW_LEVEL</li>
+                    <li>INFOSEC</li>
+                    <li>DESIGN</li>
+                </ul>
+            </div>
+        </section>
 
-        document.getElementById("langs").addEventListener("click", function () {
-            let langs = Object.keys(locale);
-            current_lang = langs[(langs.indexOf(current_lang) + 1) % langs.length];
-            updateLanguageInfo();
-            const played = beep.play();
-            if (played && played.catch) played.catch(() => {});
-        });
+        <div class="grid">
+            <section class="panel" id="about">
+                <h2 class="panel__head" id="about_h">ОБО МНЕ // whoami</h2>
+                <div class="panel__body">
+                    <p id="about_list">- Языки: русский (родной), английский (свободный). Базовое понимание: французский, белорусский<br /><br />
+                        - Глубокое понимание архитектуры ЭВМ; уверенная работа в Windows, Linux и Android, включая их специфику<br /><br />
+                        - Профильная разработка на C#, C/C++, Java; JS, Python, WEB (HTML, JS, CSS) и другие языки — по мере необходимости<br /><br />
+                        - Более {years} лет практики в разработке ПО<br /><br />
+                        - Реверс-инжиниринг, прикладная криптография, взлом ПО<br /><br />
+                        - Профессиональная обработка фото и видео, дизайн и монтаж<br /><br />
+                        - Исследование и файнтюн LLM: запуск и оптимизация моделей на потребительском железе, глубокое понимание движков инференса (llama.cpp, vLLM, ExLlama и др.)</p>
+                </div>
+            </section>
 
-        /*Dynamically update projects from github api*/
+            <section class="panel" id="contacts">
+                <h2 class="panel__head" id="contacts_h">КОНТАКТЫ // connect</h2>
+                <div class="panel__body">
+                    <a class="link" href="https://github.com/ac3ss0r" target="_blank" rel="noopener">
+                        <span class="link__arrow">&gt;</span> GitHub <span class="link__meta">/ac3ss0r</span>
+                    </a>
+                    <a class="link" href="https://t.me/ac3ss0r" target="_blank" rel="noopener">
+                        <span class="link__arrow">&gt;</span> Telegram <span class="link__meta">/@ac3ss0r</span>
+                    </a>
+                    <a class="link" href="https://discord.com/users/908688934672924673" target="_blank" rel="noopener">
+                        <span class="link__arrow">&gt;</span> Discord <span class="link__meta">/profile</span>
+                    </a>
+                </div>
+            </section>
+        </div>
 
-        function safeStorageGet(key) {
-            try {
-                return localStorage.getItem(key);
-            } catch (err) {
-                return null;
-            }
-        }
+        <section class="panel" id="ai-panel">
+            <h2 class="panel__head" id="ai_h">AI // disclosure</h2>
+            <div class="panel__body">
+                <a class="link" href="ai.html" target="_blank" rel="noopener">
+                    <span class="link__arrow">&gt;</span> <span id="ai_link">AI: использование и позиция</span>
+                </a>
+            </div>
+        </section>
 
-        function safeStorageSet(key, value) {
-            try {
-                localStorage.setItem(key, value);
-            } catch (err) {}
-        }
+        <section class="panel" id="projects">
+            <h2 class="panel__head" id="projects_h">ПРОЕКТЫ // ls ./projects</h2>
+            <div class="panel__body" id="projects_container">
+                <p class="loading" id="projects_loading">&gt; загрузка репозиториев...</p>
+            </div>
+        </section>
 
-        function getCachedRepos() {
-            try {
-                const cached = JSON.parse(safeStorageGet(storage_key));
-                return Array.isArray(cached) ? cached : null;
-            } catch (err) {
-                return null;
-            }
-        }
+        <footer class="footer">
+            <span>// NO IDENTITIES // ONLY DATA // FREEDOM.</span>
+            <span class="footer__trace">trace=0</span>
+        </footer>
+    </main>
 
-        async function fetchRepositories() {
-            try {
-                const resp = await fetch(api_url);
-                // GitHub answers rate-limited/unauthenticated blocks with 403 and an
-                // error object instead of the repo array; caching that breaks the page
-                // until the cache window passes, so validate before storing.
-                if (!resp.ok)
-                    throw new Error("GitHub API responded with " + resp.status);
-                const repos = await resp.json();
-                if (!Array.isArray(repos))
-                    throw new Error("Unexpected GitHub API payload");
-                safeStorageSet(storage_key, JSON.stringify(repos));
-                safeStorageSet(last_fetched_key, Date.now().toString());
-                return repos;
-            } catch (err) {
-                console.warn(err);
-                return null;
-            }
-        }
-
-        function escapeHtml(value) {
-            return String(value)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function createAboutEntry(url, title, description, stars) {
-            return '<a href="' + escapeHtml(url) + '"><div class="about_entry"><h3>' +
-                escapeHtml(title) + " " + escapeHtml(stars) + '★</h3><h5>' +
-                escapeHtml(description) + "</h5></div></a>";
-        }
-
-        function displayRepositories(repos) {
-            const container = document.getElementById("projects_container");
-            if (!Array.isArray(repos)) {
-                const message = getTranslationForLocale(current_lang, "error") || locale.EN.error;
-                container.insertAdjacentHTML("beforeend", "<br/><h2>" + escapeHtml(message) + "</h2>");
-                return;
-            }
-            repos.sort((a, b) => b.stargazers_count - a.stargazers_count);
-            let entries = "";
-            repos.forEach(repo => {
-                if (!repo.fork && repo.description && repo.description.length > 0 && repo.topics && repo.topics.length > 0) {
-                    entries += createAboutEntry(repo.html_url, repo.name, repo.description, repo.stargazers_count);
-                }
-            });
-            container.insertAdjacentHTML("beforeend", entries);
-        }
-
-        async function updateRepositories() {
-            const lastFetch = parseInt(safeStorageGet(last_fetched_key) || "0", 10);
-            const cacheIsFresh = Date.now() - lastFetch < cached_repos_time;
-            let repos = cacheIsFresh ? getCachedRepos() : null;
-            if (!repos)
-                repos = await fetchRepositories();
-            if (!repos)
-                repos = getCachedRepos();
-            displayRepositories(repos);
-        }
-
-        /*Fancy text typing animation thingy!*/
-
-        async function typeText(id, text, interval = 100) {
-            const element = document.getElementById(id);
-            for (let i = 0; i <= text.length; i++) {
-                element.textContent = text.substring(0, i);
-                if (i < text.length)
-                    element.textContent += "|";
-                await sleep(interval);
-                if (i < text.length)
-                    element.textContent = text.substring(0, i);
-            }
-        }
-
-        /*Auto-translation based on browser language*/
-
-        async function updateLanguageInfo() {
-            if (current_lang in locale) {
-                document.documentElement.lang = current_lang.toLowerCase();
-                // Activate the current language visually. The pointer reads the
-                // same --lang-active value, so it can never drift from this color.
-                let active = document.getElementsByClassName("lang");
-                for (let i = 0; i < active.length; i++)
-                    active[i].classList.remove("active");
-                let element = document.getElementById(current_lang);
-                if (element)
-                    element.classList.add("active");
-                // Update the locale by setting the innerHTML of elements
-                const new_lang = locale[current_lang];
-                Object.keys(new_lang).forEach(id => {
-                    const element = document.getElementById(id);
-                    if (element) element.innerHTML = new_lang[id];
-                });
-                document.title = new_lang.title || document.title;
-            }
-        }
-
-        function getTranslationForLocale(lang, id) {
-            return (lang in locale && id in locale[lang]) ? locale[lang][id] : undefined;
-        }
-
-        function getBrowserLang() { /// not russian = english ;)
-            return /ru/i.test(navigator.language || navigator.userLanguage) ? "RU" : "EN";
-        }
-
-    </script>
+    <script src="js/main.js" defer></script>
 </body>
-
 </html>
