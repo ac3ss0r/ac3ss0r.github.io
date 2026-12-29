@@ -31,6 +31,7 @@
     };
 
     var lang = /ru/i.test(navigator.language || "") ? "RU" : "EN";
+    var beep = new Audio("assets/beep.mp3");
 
     function $(id) { return document.getElementById(id); }
 
@@ -288,6 +289,8 @@
         for (var i = 0; i < buttons.length; i++) {
             buttons[i].addEventListener("click", function () {
                 lang = this.getAttribute("data-lang");
+                var played = beep.play();
+                if (played && played.catch) played.catch(function () {});
                 var buttons2 = document.querySelectorAll("#langs button");
                 for (var j = 0; j < buttons2.length; j++) {
                     buttons2[j].classList.toggle("active", buttons2[j].getAttribute("data-lang") === lang);
